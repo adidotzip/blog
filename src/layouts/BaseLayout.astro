@@ -158,14 +158,12 @@ const pageTitle = title === "adi's corner" ? title : `${title} · adi's corner`;
         if (!dialog.open || closing) return;
         closing = true;
         dialog.classList.remove("is-open");
-        const finish = () => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.setTimeout(() => {
           if (dialog.open) dialog.close();
           expandedImage.removeAttribute("src");
           closing = false;
-        };
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reducedMotion) finish();
-        else expandedImage.addEventListener("transitionend", finish, { once: true });
+        }, reducedMotion ? 0 : 440);
       };
 
       images.forEach((image) => {
