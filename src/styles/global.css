@@ -745,3 +745,86 @@ main {
   background: var(--m3c-primary-container) !important;
   color: var(--m3c-on-primary-container) !important;
 }
+
+
+/* Floating glass navigation pill */
+.site-header {
+  position: fixed;
+  z-index: 100;
+  top: 20px;
+  left: 50%;
+  width: min(calc(100% - 40px), 760px);
+  min-height: 72px;
+  padding: 0 22px;
+  transform: translateX(-50%);
+  isolation: isolate;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--m3c-outline-variant) 48%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--m3c-surface) 66%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(1.35);
+  backdrop-filter: blur(8px) saturate(1.35);
+  box-shadow:
+    0 8px 30px color-mix(in srgb, var(--m3c-shadow) 8%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 48%, transparent);
+}
+
+/* Two masked blur layers extend the glass softly below the pill. */
+.site-header::before,
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -42px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 12%, #000 48%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 12%, #000 48%, transparent 100%);
+}
+
+.site-header::before {
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.site-header::after {
+  inset: 0 0 -54px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 48%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 48%, #000 72%, transparent 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(1.15);
+  backdrop-filter: blur(24px) saturate(1.15);
+}
+
+.site-header .wordmark,
+.site-header .theme-toggle {
+  position: relative;
+  z-index: 1;
+}
+
+main {
+  padding-top: 122px;
+}
+
+@media (max-width: 620px) {
+  .site-header {
+    top: 14px;
+    width: calc(100% - 28px);
+    min-height: 64px;
+    padding-inline: 18px;
+  }
+
+  main {
+    padding-top: 104px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: color-mix(in srgb, var(--m3c-surface) 94%, transparent);
+  }
+
+  .site-header::before,
+  .site-header::after {
+    display: none;
+  }
+}
