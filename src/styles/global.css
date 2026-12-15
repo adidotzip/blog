@@ -748,29 +748,25 @@ main {
 
 
 
-/* Compact Material 3 floating navigation with a viewport-wide progressive glass field */
+/* Compact Material 3 navigation pill */
 .site-header {
   position: fixed;
   z-index: 100;
-  top: 18px;
+  top: 16px;
   left: 50%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(calc(100% - 40px), 560px);
-  min-height: 60px;
-  padding: 0 12px 0 20px;
+  width: min(calc(100% - 48px), 440px);
+  min-height: 48px;
+  padding: 0 8px 0 16px;
   transform: translateX(-50%);
   isolation: isolate;
   overflow: visible;
-  border: 1px solid color-mix(in srgb, var(--m3c-outline-variant) 54%, transparent);
+  border: 1px solid var(--m3c-outline-variant);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--m3c-surface-container-low) 58%, transparent);
-  -webkit-backdrop-filter: blur(8px) saturate(1.25);
-  backdrop-filter: blur(8px) saturate(1.25);
-  box-shadow:
-    0 4px 18px color-mix(in srgb, var(--m3c-shadow) 7%, transparent),
-    inset 0 1px 0 color-mix(in srgb, white 38%, transparent);
+  background: var(--m3c-surface-container);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--m3c-shadow) 6%, transparent);
   transition:
     transform 560ms cubic-bezier(.22, 1, .36, 1),
     opacity 460ms cubic-bezier(.22, 1, .36, 1) !important;
@@ -778,70 +774,12 @@ main {
 }
 
 .site-header.is-hidden {
-  transform: translate(-50%, -82px) scale(.975);
+  transform: translate(-50%, -68px) scale(.98);
   opacity: 0;
   pointer-events: none;
 }
 
-/* The blur field spans the viewport, not just the pill. Each layer has its
-   own vertical mask, so blur strength builds progressively from 0px to 24px. */
-.site-header-blur-stack {
-  position: fixed;
-  z-index: -1;
-  top: -18px;
-  left: 50%;
-  width: 100vw;
-  height: 190px;
-  transform: translateX(-50%);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.site-header-blur-stack span {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 620ms cubic-bezier(.22, 1, .36, 1) !important;
-}
-
-.site-header:not(.is-hidden) .site-header-blur-stack span { opacity: 1; }
-
-.site-header-blur-stack span:nth-child(1) {
-  -webkit-backdrop-filter: blur(2px) saturate(1.2);
-  backdrop-filter: blur(2px) saturate(1.2);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, transparent 34%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, transparent 34%);
-}
-.site-header-blur-stack span:nth-child(2) {
-  -webkit-backdrop-filter: blur(4px) saturate(1.2);
-  backdrop-filter: blur(4px) saturate(1.2);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 25%, transparent 48%);
-  mask-image: linear-gradient(to bottom, transparent 8%, #000 25%, transparent 48%);
-}
-.site-header-blur-stack span:nth-child(3) {
-  -webkit-backdrop-filter: blur(8px) saturate(1.2);
-  backdrop-filter: blur(8px) saturate(1.2);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 18%, #000 38%, transparent 62%);
-  mask-image: linear-gradient(to bottom, transparent 18%, #000 38%, transparent 62%);
-}
-.site-header-blur-stack span:nth-child(4) {
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
-  backdrop-filter: blur(12px) saturate(1.2);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 52%, transparent 76%);
-  mask-image: linear-gradient(to bottom, transparent 30%, #000 52%, transparent 76%);
-}
-.site-header-blur-stack span:nth-child(5) {
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 42%, #000 66%, transparent 90%);
-  mask-image: linear-gradient(to bottom, transparent 42%, #000 66%, transparent 90%);
-}
-.site-header-blur-stack span:nth-child(6) {
-  -webkit-backdrop-filter: blur(24px) saturate(1.2);
-  backdrop-filter: blur(24px) saturate(1.2);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 54%, #000 78%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 54%, #000 78%, #000 100%);
-}
+.site-header-blur-stack { display: none !important; }
 
 .site-header > .wordmark,
 .site-header > .theme-toggle {
@@ -850,11 +788,11 @@ main {
 }
 
 .site-header .theme-toggle {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--m3c-outline-variant);
+  width: 34px;
+  height: 34px;
+  border: 0;
   border-radius: 999px;
-  background: var(--m3c-surface-container);
+  background: var(--m3c-surface-container-high);
 }
 
 .site-header .theme-toggle:hover {
@@ -871,34 +809,24 @@ main {
   pointer-events: auto;
 }
 
-main { padding-top: 108px; }
+main { padding-top: 88px; }
 
 @media (max-width: 620px) {
   .site-header {
     top: 12px;
-    width: calc(100% - 28px);
-    min-height: 56px;
-    padding-inline: 16px 10px;
+    width: calc(100% - 32px);
+    min-height: 46px;
+    padding-inline: 14px 7px;
   }
 
   .site-header .theme-toggle {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
   }
 
-  main { padding-top: 94px; }
+  main { padding-top: 82px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header,
-  .site-header-blur-stack span {
-    transition: none !important;
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header {
-    background: color-mix(in srgb, var(--m3c-surface-container-low) 96%, transparent);
-  }
-  .site-header-blur-stack { display: none; }
+  .site-header { transition: none !important; }
 }
