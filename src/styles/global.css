@@ -748,7 +748,7 @@ main {
 
 
 
-/* Compact Material 3 floating navigation with progressive iOS-style blur */
+/* Compact Material 3 floating navigation with a viewport-wide progressive glass field */
 .site-header {
   position: fixed;
   z-index: 100;
@@ -765,7 +765,9 @@ main {
   overflow: visible;
   border: 1px solid color-mix(in srgb, var(--m3c-outline-variant) 54%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--m3c-surface-container-low) 76%, transparent);
+  background: color-mix(in srgb, var(--m3c-surface-container-low) 58%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(1.25);
+  backdrop-filter: blur(8px) saturate(1.25);
   box-shadow:
     0 4px 18px color-mix(in srgb, var(--m3c-shadow) 7%, transparent),
     inset 0 1px 0 color-mix(in srgb, white 38%, transparent);
@@ -781,31 +783,65 @@ main {
   pointer-events: none;
 }
 
+/* The blur field spans the viewport, not just the pill. Each layer has its
+   own vertical mask, so blur strength builds progressively from 0px to 24px. */
 .site-header-blur-stack {
-  position: absolute;
+  position: fixed;
   z-index: -1;
-  inset: 0 -2px -58px;
+  top: -18px;
+  left: 50%;
+  width: 100vw;
+  height: 190px;
+  transform: translateX(-50%);
   overflow: hidden;
-  border-radius: inherit;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 46%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 46%, transparent 100%);
 }
 
 .site-header-blur-stack span {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 560ms cubic-bezier(.22, 1, .36, 1) !important;
+  transition: opacity 620ms cubic-bezier(.22, 1, .36, 1) !important;
 }
 
 .site-header:not(.is-hidden) .site-header-blur-stack span { opacity: 1; }
-.site-header-blur-stack span:nth-child(1) { -webkit-backdrop-filter: blur(2px) saturate(1.25); backdrop-filter: blur(2px) saturate(1.25); }
-.site-header-blur-stack span:nth-child(2) { -webkit-backdrop-filter: blur(4px) saturate(1.25); backdrop-filter: blur(4px) saturate(1.25); }
-.site-header-blur-stack span:nth-child(3) { -webkit-backdrop-filter: blur(8px) saturate(1.25); backdrop-filter: blur(8px) saturate(1.25); }
-.site-header-blur-stack span:nth-child(4) { -webkit-backdrop-filter: blur(12px) saturate(1.25); backdrop-filter: blur(12px) saturate(1.25); }
-.site-header-blur-stack span:nth-child(5) { -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25); }
-.site-header-blur-stack span:nth-child(6) { -webkit-backdrop-filter: blur(24px) saturate(1.25); backdrop-filter: blur(24px) saturate(1.25); }
+
+.site-header-blur-stack span:nth-child(1) {
+  -webkit-backdrop-filter: blur(2px) saturate(1.2);
+  backdrop-filter: blur(2px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, transparent 34%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, transparent 34%);
+}
+.site-header-blur-stack span:nth-child(2) {
+  -webkit-backdrop-filter: blur(4px) saturate(1.2);
+  backdrop-filter: blur(4px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 25%, transparent 48%);
+  mask-image: linear-gradient(to bottom, transparent 8%, #000 25%, transparent 48%);
+}
+.site-header-blur-stack span:nth-child(3) {
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 18%, #000 38%, transparent 62%);
+  mask-image: linear-gradient(to bottom, transparent 18%, #000 38%, transparent 62%);
+}
+.site-header-blur-stack span:nth-child(4) {
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 52%, transparent 76%);
+  mask-image: linear-gradient(to bottom, transparent 30%, #000 52%, transparent 76%);
+}
+.site-header-blur-stack span:nth-child(5) {
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 42%, #000 66%, transparent 90%);
+  mask-image: linear-gradient(to bottom, transparent 42%, #000 66%, transparent 90%);
+}
+.site-header-blur-stack span:nth-child(6) {
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 54%, #000 78%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 54%, #000 78%, #000 100%);
+}
 
 .site-header > .wordmark,
 .site-header > .theme-toggle {
@@ -835,9 +871,7 @@ main {
   pointer-events: auto;
 }
 
-main {
-  padding-top: 108px;
-}
+main { padding-top: 108px; }
 
 @media (max-width: 620px) {
   .site-header {
