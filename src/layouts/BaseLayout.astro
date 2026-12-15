@@ -29,16 +29,12 @@ const pageTitle = title === "adi's corner" ? title : `${title} · adi's corner`;
   </script>
 </head>
 <body>
-  <header class="site-header" id="site-navigation">
-    <span class="site-header-blur-stack" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </span>
+  <header class="site-header">
     <a class="wordmark" href={import.meta.env.BASE_URL} aria-label="adi's corner home">
       <span>adi<span class="wordmark-muted">'s corner</span></span>
     </a>
     <ThemeToggle client:load />
   </header>
-  <div class="site-nav-reveal-zone" aria-hidden="true"></div>
   <main><slot /></main>
   <script is:inline>
     (() => {
@@ -158,12 +154,14 @@ const pageTitle = title === "adi's corner" ? title : `${title} · adi's corner`;
         if (!dialog.open || closing) return;
         closing = true;
         dialog.classList.remove("is-open");
+        dialog.classList.add("is-closing");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.setTimeout(() => {
           if (dialog.open) dialog.close();
+          dialog.classList.remove("is-closing");
           expandedImage.removeAttribute("src");
           closing = false;
-        }, reducedMotion ? 0 : 440);
+        }, reducedMotion ? 0 : 360);
       };
 
       images.forEach((image) => {
@@ -177,6 +175,7 @@ const pageTitle = title === "adi's corner" ? title : `${title} · adi's corner`;
           expandedImage.src = image.currentSrc || image.src;
           expandedImage.alt = image.alt || "";
           dialog.showModal();
+          dialog.classList.remove("is-closing");
           closing = false;
           requestAnimationFrame(() => {
             requestAnimationFrame(() => dialog.classList.add("is-open"));
