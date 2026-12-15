@@ -1,24 +1,4 @@
-@font-face {
-  font-family: "Google Sans Flex Rounded";
-  src: url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Google Sans Flex Rounded";
-  src: url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Google Sans Flex Rounded";
-  src: url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+@import url("https://cdn.jsdelivr.net/gh/adidotzip/resources@main/Fonts/gsf/gsf.css");
 
 :root {
   color-scheme: light dark;
