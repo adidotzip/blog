@@ -29,13 +29,72 @@ const pageTitle = title === "adi's corner" ? title : `${title} · adi's corner`;
   </script>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="site-navigation">
+    <span class="site-header-blur-stack" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </span>
     <a class="wordmark" href={import.meta.env.BASE_URL} aria-label="adi's corner home">
       <span>adi<span class="wordmark-muted">'s corner</span></span>
     </a>
     <ThemeToggle client:load />
   </header>
+  <div class="site-nav-reveal-zone" aria-hidden="true"></div>
   <main><slot /></main>
+  <script is:inline>
+    (() => {
+      const nav = document.getElementById("site-navigation");
+      const revealZone = document.querySelector(".site-nav-reveal-zone");
+      if (!nav || !revealZone) return;
+
+      let hideTimer;
+      let previousScrollY = window.scrollY;
+
+      const cancelHide = () => {
+        window.clearTimeout(hideTimer);
+        hideTimer = undefined;
+      };
+
+      const scheduleHide = () => {
+        cancelHide();
+        hideTimer = window.setTimeout(() => {
+          const interacting = nav.matches(":hover") || nav.contains(document.activeElement);
+          if (!interacting) nav.classList.add("is-hidden");
+        }, 3000);
+      };
+
+      const reveal = () => {
+        nav.classList.remove("is-hidden");
+        scheduleHide();
+      };
+
+      nav.addEventListener("pointerenter", reveal);
+      nav.addEventListener("pointerleave", scheduleHide);
+      nav.addEventListener("focusin", () => {
+        cancelHide();
+        nav.classList.remove("is-hidden");
+      });
+      nav.addEventListener("focusout", event => {
+        if (!nav.contains(event.relatedTarget)) scheduleHide();
+      });
+      revealZone.addEventListener("pointerenter", reveal);
+
+      window.addEventListener("scroll", () => {
+        const currentY = window.scrollY;
+        const interacting = nav.matches(":hover") || nav.contains(document.activeElement);
+
+        if (currentY < 48 || currentY < previousScrollY - 2) {
+          reveal();
+        } else if (currentY > previousScrollY + 2 && !interacting) {
+          cancelHide();
+          nav.classList.add("is-hidden");
+        }
+        previousScrollY = currentY;
+      }, { passive: true });
+
+      scheduleHide();
+      window.addEventListener("pagehide", cancelHide, { once: true });
+    })();
+  </script>
   <script is:inline>
     document.addEventListener("click", (event) => {
       const summary = event.target instanceof Element
