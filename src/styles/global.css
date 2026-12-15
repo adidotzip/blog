@@ -748,58 +748,43 @@ main {
 
 
 
-/* Compact Material 3 navigation pill */
+/* Balanced compact Material 3 navigation */
 .site-header {
-  position: fixed;
-  z-index: 100;
-  top: 16px;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: min(calc(100% - 48px), 440px);
-  min-height: 48px;
-  padding: 0 8px 0 16px;
-  transform: translateX(-50%);
-  isolation: isolate;
-  overflow: visible;
-  border: 1px solid var(--m3c-outline-variant);
+  box-sizing: border-box;
+  width: min(calc(100% - 40px), 380px) !important;
+  min-height: 44px !important;
+  padding: 0 6px 0 14px !important;
+  gap: 12px;
   border-radius: 999px;
-  background: var(--m3c-surface-container);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--m3c-shadow) 6%, transparent);
-  transition:
-    transform 560ms cubic-bezier(.22, 1, .36, 1),
-    opacity 460ms cubic-bezier(.22, 1, .36, 1) !important;
-  will-change: transform, opacity;
 }
 
-.site-header.is-hidden {
-  transform: translate(-50%, -68px) scale(.98);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.site-header-blur-stack { display: none !important; }
-
-.site-header > .wordmark,
-.site-header > .theme-toggle {
-  position: relative;
-  z-index: 1;
+.site-header .wordmark {
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .site-header .theme-toggle {
-  width: 34px;
-  height: 34px;
+  box-sizing: border-box;
+  flex: 0 0 32px;
+  width: 32px !important;
+  min-width: 32px;
+  height: 32px !important;
+  min-height: 32px;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: var(--m3c-surface-container-high);
+  border-radius: 50%;
 }
 
-.site-header .theme-toggle:hover {
-  background: var(--m3c-secondary-container);
-  color: var(--m3c-on-secondary-container);
-  box-shadow: none;
+.site-header .theme-toggle .theme-icon {
+  font-size: 19px;
 }
+
+.site-header.is-hidden {
+  transform: translate(-50%, -64px) scale(.985);
+}
+
+.site-header-blur-stack { display: none !important; }
 
 .site-nav-reveal-zone {
   position: fixed;
@@ -809,22 +794,23 @@ main {
   pointer-events: auto;
 }
 
-main { padding-top: 88px; }
+main { padding-top: 84px; }
 
 @media (max-width: 620px) {
   .site-header {
     top: 12px;
-    width: calc(100% - 32px);
-    min-height: 46px;
-    padding-inline: 14px 7px;
+    width: calc(100% - 32px) !important;
+    min-height: 44px !important;
+    padding-inline: 12px 6px !important;
   }
 
   .site-header .theme-toggle {
-    width: 32px;
-    height: 32px;
+    flex-basis: 32px;
+    width: 32px !important;
+    height: 32px !important;
   }
 
-  main { padding-top: 82px; }
+  main { padding-top: 78px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
